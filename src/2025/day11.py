@@ -2,7 +2,7 @@
 
 import networkx as nx
 
-from utils import AOCrunner
+from utils.run import AOCrunner
 
 INPUTFILE = r"inputs/day11.txt"
 TESTCASE = """aaa: you hhh
@@ -115,5 +115,5 @@ def count_paths_through(
 
 if __name__ == "__main__":
     aoc = AOCrunner(INPUTFILE, TESTCASE, TESTCASE2)
-    aoc.part1(part1_runner, 5, verbose=False)
+    aoc.part1(part1_runner, 5)
     aoc.part2(count_paths_through, 2, verbose=False)

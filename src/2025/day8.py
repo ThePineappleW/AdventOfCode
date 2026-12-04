@@ -7,7 +7,8 @@ from itertools import combinations
 
 from typing import Iterable, TypeVar
 
-from utils import AOCrunner, Posn3D
+from utils.run import AOCrunner
+from utils.types import Posn3D
 
 INPUTFILE = r"inputs/day8.txt"
 TESTCASE = """162,817,812

@@ -4,7 +4,7 @@ import re
 
 from typing import Iterable
 
-from utils import AOCrunner
+from utils.run import AOCrunner
 
 from sympy import solve, simplify, Dummy
 

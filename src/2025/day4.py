@@ -1,6 +1,7 @@
 #! /usr/bin/env python
 
-from utils import AOCrunner, Posn2D, Window
+from utils.run import AOCrunner
+from utils.types import Posn2D, Window
 
 INPUTFILE = r"inputs/day4.txt"
 
