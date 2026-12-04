@@ -13,3 +13,5 @@
 **/.pytest_cache
 sandbox.ipynb
 
+# IDE
+.idea/
