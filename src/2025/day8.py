@@ -135,7 +135,7 @@ def find_last_pair(f) -> int:
 
 
 if __name__ == "__main__":
-    aoc = AOCrunner(INPUTFILE, TESTCASE)
+    aoc = AOCrunner(TESTCASE, inputfile=INPUTFILE)
     
     aoc.testpart1(connect_circuits, 40, 10)
     aoc.solvepart1(connect_circuits, 1000)

@@ -75,6 +75,6 @@ def count_removed_rolls(f) -> int:
 
 
 if __name__ == "__main__":
-    aoc = AOCrunner(INPUTFILE, TESTCASE)
+    aoc = AOCrunner(TESTCASE, inputfile=INPUTFILE)
     aoc.part1(count_accessible_rolls, 13)
     aoc.part2(count_removed_rolls, 43)

@@ -1,26 +1,51 @@
 from io import StringIO
 from typing import Callable
-
-
+from pathlib import Path
+import sys
 class AOCrunner:
     """A runner for Advent of Code."""
 
-    def __init__(self, inputfile: str, testcase: str, testcase2: str | None = None):
-        self.inputfile = inputfile
+    def __init__(self, testcase: str, inputfile: str | Path | None = None,
+                 testcase2: str | None = None, parse: Callable | None = None, parse2: Callable | None = None):
+        if inputfile:
+            self.inputfile = Path(inputfile)
+        else:
+            # This is a hack to get the name of the running file.
+            # It assumes that you don't try to use this class in a weird way.
+            filename = Path(sys._getframe(1).f_globals["__file__"]).stem
+            self.inputfile = Path(sys.path[0]) / Path("inputs") / Path(f"{filename}.txt")
+
         self.testcase = testcase
         self.testcase2 = testcase2
+
+        if parse is not None:
+            self.parse1 = parse
+        else:
+            self.parse1 = lambda x: x
+        if parse2 is not None:
+            self.parse2 = parse2
+        else:
+            self.parse2 = self.parse1
 
     def _test(self, part: int, solver: Callable, expected: int, *args, **kwargs) -> None:
         if part == 1:
             test_input = self.testcase
+            parser = self.parse1
         else:
             test_input = self.testcase2 or self.testcase
-        actual = solver(StringIO(test_input), *args, **kwargs)
+            parser = self.parse2
+
+        actual = solver(parser(StringIO(test_input)), *args, **kwargs)
         assert actual == expected, f"Part {part}: Expected {expected}, got {actual}."
 
     def _solve(self, part: int, solver: Callable, *args, **kwargs) -> None:
-        with open(self.inputfile) as f:
-            ans = solver(f, *args, **kwargs)
+        if part == 1:
+            parser = self.parse1
+        else:
+            parser = self.parse2
+
+        with open(self.inputfile, "r", encoding="utf-8") as f:
+            ans = solver(parser(f), *args, **kwargs)
             print(f"Part {part}: {ans}")
 
     def testpart1(self, solver: Callable, expected: int, *args, **kwargs) -> None:

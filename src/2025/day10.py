@@ -218,6 +218,6 @@ def configure_all_joltages(f, verbose=False) -> int:
 
 
 if __name__ == "__main__":
-    aoc = AOCrunner(INPUTFILE, TESTCASE)
+    aoc = AOCrunner(TESTCASE, inputfile=INPUTFILE)
     aoc.part1(turn_on_all_lights, 7)
     aoc.part2(configure_all_joltages, 33, verbose=False)
