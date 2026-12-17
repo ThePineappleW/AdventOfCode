@@ -1,5 +1,5 @@
 [project]
-name = "adventofcode"
+name = "aoc"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
@@ -11,3 +11,10 @@ dependencies = [
     "scipy>=1.18.1",
     "sympy>=1.14.0",
 ]
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[project.scripts]
+"2026" = "aoc.y2026.main:main"

@@ -21,10 +21,9 @@ class AOCrunner:
         else:
             # This is a hack to get the name of the running file.
             # It assumes that you don't try to use this class in a weird way.
-            filename = Path(sys._getframe(1).f_globals["__file__"]).stem
-            self.inputfile = (
-                Path(sys.path[0]) / Path("inputs") / Path(f"{filename}.txt")
-            )
+            caller_file = Path(sys._getframe(1).f_globals["__file__"])
+
+            self.inputfile = caller_file.parent / "inputs" / f"{caller_file.stem}.txt"
 
         self.testcase = testcase
         self.testcase2 = testcase2

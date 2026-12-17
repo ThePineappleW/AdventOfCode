@@ -1,7 +1,7 @@
 from itertools import batched, zip_longest
 from typing import TextIO
 
-from utils.run import AOCrunner
+from aoc.utils import AOCrunner
 
 TESTCASE = """rgbrgbrgbr
 ?rv
@@ -61,7 +61,11 @@ def total_instructions(barcodes: list[Barcode]) -> int:
     return sum(minimal_instructions(barcode)[0] for barcode in barcodes)
 
 
-if __name__ == "__main__":
+def main():
     aoc = AOCrunner(TESTCASE, testcase2=TESTCASE2, parse=parse, parse2=parse2)
     aoc.part1(total_instructions, 16)
     aoc.part2(total_instructions, 16)
+
+
+if __name__ == "__main__":
+    main()

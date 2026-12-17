@@ -1,7 +1,7 @@
 import itertools
 from typing import TextIO
 
-from utils.run import AOCrunner
+from aoc.utils import AOCrunner
 
 TESTCASE = """#.#.#
 .....
@@ -53,7 +53,11 @@ def count_squares(trees: set[Tree], rotate: bool = False) -> int:
     return count // 2
 
 
-if __name__ == "__main__":
+def main():
     aoc = AOCrunner(TESTCASE, testcase2=TESTCASE2, parse=parse)
     aoc.part1(count_squares, 5)
     aoc.part2(count_squares, 5, rotate=True)
+
+
+if __name__ == "__main__":
+    main()

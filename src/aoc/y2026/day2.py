@@ -1,6 +1,6 @@
 from collections.abc import Iterable
 
-from utils.run import AOCrunner
+from aoc.utils import AOCrunner
 
 TESTCASE = "obbvb"  #  16
 TESTCASE2 = "rybryb"  # 32
@@ -36,7 +36,11 @@ def optimal_distance(program: str, starting_color="r") -> int:
     return total_distance(new_program, starting_color)
 
 
-if __name__ == "__main__":
+def main():
     aoc = AOCrunner(TESTCASE, testcase2=TESTCASE2, parse=parse)
     aoc.part1(total_distance, 16)
     aoc.part2(optimal_distance, 32)
+
+
+if __name__ == "__main__":
+    main()

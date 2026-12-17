@@ -2,7 +2,7 @@ import math
 from collections import Counter
 from collections.abc import Iterable
 
-from utils.run import AOCrunner
+from aoc.utils import AOCrunner
 
 TESTCASE = """57
 57
@@ -38,7 +38,11 @@ def most_common(ids: Iterable[int], index: slice = slice(3)) -> int:
     return math.prod(common_items[index])
 
 
-if __name__ == "__main__":
+def main():
     aoc = AOCrunner(TESTCASE, parse=parse)
     aoc.part1(most_common, 186276)
     aoc.part2(most_common, 193050, index=slice(-3, None))
+
+
+if __name__ == "__main__":
+    main()
